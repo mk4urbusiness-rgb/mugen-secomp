@@ -1,0 +1,55 @@
+import type { Framework } from '../types'
+import { reqBuilder } from './helpers'
+
+const r = reqBuilder('uk_gdpr')
+const DUAA = '2026-02-05'
+
+export const ukGdpr: Framework = {
+  id: 'uk_gdpr',
+  name: 'UK GDPR and Data Protection Act 2018 (as amended by the Data (Use and Access) Act 2025)',
+  shortName: 'UK GDPR',
+  jurisdiction: 'UK',
+  kind: 'law',
+  description:
+    'The UK version of the GDPR, read with the Data Protection Act 2018 and PECR. Most Data (Use and Access) Act 2025 changes have applied since 5 Feb 2026, and the complaints duty since 19 Jun 2026, so UK rules now differ from the EU GDPR. The regulator is the Information Commission (the ICO until 30 Sep 2026). PECR fines up to £17.5m or 4% of turnover.',
+  requirements: [
+    r('art5', 'Art. 5', 'Data protection principles and accountability', 'governance',
+      'Same core principles as the EU GDPR: lawful, fair and transparent processing, purpose limitation, minimisation, accuracy, storage limitation, security and accountability.'),
+    r('art6', 'Art. 6', 'Lawful basis for processing', 'lawful_basis',
+      'Choose and record a lawful basis for each purpose. The DUAA clarifies when further processing is compatible with the original purpose.', DUAA),
+    r('rli', 'Art. 6(1)(ea), Annex 1', 'Recognised legitimate interests', 'lawful_basis',
+      'A new basis for listed purposes — such as crime prevention, safeguarding vulnerable people, emergencies and national security — where no balancing test is needed. Record which recognised interest you rely on.', DUAA),
+    r('art13', 'Arts. 13–14', 'Privacy information', 'transparency',
+      'Tell people how you use their data. The DUAA adds a limited exemption for research where giving notice would take disproportionate effort.', DUAA),
+    r('art15', 'Arts. 12, 12A, 15', 'Subject access requests (with stop-the-clock)', 'rights',
+      'Answer access requests within one month. Searches need only be reasonable and proportionate, and the clock pauses while you wait for ID or clarification ("stop the clock").', DUAA),
+    r('rights', 'Arts. 16–21', 'Other individual rights', 'rights',
+      'Rectification, erasure, restriction, portability and objection apply as in the EU GDPR, within one month.'),
+    r('art22a', 'Arts. 22A–22D', 'Automated decision-making (reformed)', 'rights',
+      'Significant automated decisions are allowed on more bases, but you must tell people, let them make representations, offer human intervention and let them contest. Stricter limits remain for special category data.', DUAA),
+    r('complaints', 'DPA 2018 s.164A', 'Data protection complaints to the organisation', 'rights',
+      'Give people an easy way to complain to you (such as an online form), acknowledge each complaint within 30 days, investigate and tell them the outcome without undue delay.', '2026-06-19'),
+    r('art27', 'Art. 27', 'UK representative', 'governance',
+      'Organisations outside the UK that offer goods or services to, or monitor, people in the UK must appoint a UK representative.'),
+    r('art28', 'Art. 28', 'Processor contracts', 'vendors',
+      'Use processors only under a written contract with the Art. 28(3) terms.'),
+    r('art30', 'Art. 30', 'Records of processing', 'records',
+      'Keep records of processing activities, as under the EU GDPR.'),
+    r('art32', 'Art. 32', 'Security of processing', 'security',
+      'Apply security measures appropriate to the risk, and test them regularly.'),
+    r('art33', 'Art. 33', 'Breach notification to the Information Commission', 'breach',
+      'Report a notifiable breach to the Information Commission within 72 hours of becoming aware of it, and record every breach.'),
+    r('art34', 'Art. 34', 'Telling individuals about high-risk breaches', 'breach',
+      'Tell affected people without undue delay when a breach is likely to result in a high risk to them.'),
+    r('art35', 'Art. 35', 'DPIA', 'dpia',
+      'Carry out a DPIA before likely high-risk processing, including the types on the Information Commission\'s list.'),
+    r('art37', 'Art. 37', 'Data Protection Officer', 'governance',
+      'Appoint a DPO when the UK GDPR requires one (public authority, large-scale monitoring or special category data).'),
+    r('transfers', 'Chapter V (as amended)', 'International transfers and the data protection test', 'transfers',
+      'Transfers are allowed where the destination\'s protection is "not materially lower" (the new data protection test), under UK data bridges, or with the IDTA or the UK Addendum to the EU SCCs plus a transfer risk assessment.', DUAA),
+    r('pecr6', 'PECR reg. 6 (as amended)', 'Cookies and similar technologies', 'consent',
+      'Get consent for non-essential cookies. Analytics cookies used only to improve your service are exempt if you give clear information and an easy way to opt out.', DUAA),
+    r('children', "Art. 25 (as amended); Children's code", "Children's higher protection matters", 'children',
+      'Online services likely to be used by children must design for their best interests and follow the Age Appropriate Design Code, with high-privacy defaults.'),
+  ],
+}
